@@ -1,0 +1,5 @@
+# Cores wiki
+
+Recent changes:
+  * the graph Python library was renamed to nets https://github.com/bavla/Nets
+  * ten format for description of temporal networks was replaced by the netJSON format https://github.com/bavla/netJSON 
