@@ -1,6 +1,6 @@
 # Creating normalized bibliographic temporal network
 
-''
+```
 >>> gdir = 'c:/users/batagelj/work/python/graph/Nets'
 >>> wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
 >>> sdir = 'c:/users/batagelj/work/python/graph/JSON/SN5'
@@ -14,4 +14,4 @@
 >>> Cc = WAn.TQtwo2oneCols()
 >>> fjson = 'CcTest.json'
 >>> Cc.saveNetJSON(fjson,indent=2)
-''
+```
