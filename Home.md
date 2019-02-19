@@ -7,5 +7,7 @@ Recent changes:
 Creating bibliographic networks netJSON temporal files from Pajek's net and clu files:\
 https://github.com/bavla/Nets/tree/master/test
 
-Old version of graph library and temporal cores https://github.com/bavla/Graph .
+Old version of graph library https://github.com/bavla/Graph  and temporal cores
+  * https://github.com/bavla/Graph/blob/master/CoresTQ.py
+  * https://github.com/bavla/Graph/blob/master/PsCoresTQ.py
 
