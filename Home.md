@@ -16,6 +16,11 @@ Notes http://vladowiki.fmf.uni-lj.si/doku.php?id=tq:work:cores
 ## Outline
 
   * [[Creating normalized bibliographic temporal network|NormBibTemp]]
+  * [[Example: Temporal cores|CoresTQex]]
+  * [[Example: Temporal cores|CoresTQex]]
+
+
+
 
 
 
