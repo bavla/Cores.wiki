@@ -2,6 +2,7 @@
 
 ## Standard normalization
 
+We computed the (standard) normalized co-authorship temporal network as described  [[here|https://github.com/bavla/Cores/wiki/NormBibTemp]].
 ```
 gdir = 'c:/users/batagelj/work/python/graph/Nets'
 wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
