@@ -1,7 +1,7 @@
 # Example: temporal PS cores
 
   * [Standard normalization](#Standard-normalization)
-  * [Newman's normalization](#Newman's-normalization)
+  * [Newman's normalization](#Newman\'s-normalization)
 
 
 ## Standard normalization
