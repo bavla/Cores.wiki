@@ -1,5 +1,9 @@
 # Example: temporal PS cores
 
+  * [Standard normalization](#Standard-normalization)
+  * [Newman's normalization](#Newman's-normalization)
+
+
 ## Standard normalization
 
 We computed the (standard) normalized co-authorship temporal network as described  [[here|https://github.com/bavla/Cores/wiki/NormBibTemp]]. On the obtained network `CcTest.json` we applied the temporal PS cores procedure:
