@@ -12,3 +12,7 @@ Old version of graph library https://github.com/bavla/Graph  and temporal cores
   * https://github.com/bavla/Graph/blob/master/PsCoresTQ.py
 
 Notes http://vladowiki.fmf.uni-lj.si/doku.php?id=tq:work:cores
+
+## Outline
+
+  * [[Year of publication|Pyear]]
