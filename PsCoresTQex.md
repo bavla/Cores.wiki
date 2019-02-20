@@ -2,7 +2,7 @@
 
 ## Standard normalization
 
-We computed the (standard) normalized co-authorship temporal network as described  [[here|https://github.com/bavla/Cores/wiki/NormBibTemp]].
+We computed the (standard) normalized co-authorship temporal network as described  [[here|https://github.com/bavla/Cores/wiki/NormBibTemp]]. On the obtained network `CcTest.json` we applied the temporal PS cores procedure:
 ```
 gdir = 'c:/users/batagelj/work/python/graph/Nets'
 wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
