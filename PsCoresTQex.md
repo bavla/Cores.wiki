@@ -159,6 +159,8 @@ In the results we see the effects of rounding errors:
 ```
 In the Cohen's case the result should be  `[(1981, 2009,  4.000)]` - when in a cumulative network a node enters a PS-core at certain level it remains at at least this level.
 
+**We have to correct our procedure to account for rounding errors**: the determined node's core value should be rounded to selected precision and temporal quantities standardized.
+
 The results were manually "corrected"
 ```   
   20 : BORGATTI_S   [(1990, 1991,  5.000), (1991, 1992,  6.000), (1992, 1993,  8.000),
