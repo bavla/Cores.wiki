@@ -2,6 +2,7 @@
 
   * [Standard normalization](#standard-normalization)
   * [Newman's normalization](#newman-normalization)
+  * [Corrected PsCoresTQ](#Corrected-PsCoresTQ)
 
 
 ## Standard normalization
