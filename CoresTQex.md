@@ -64,8 +64,8 @@ print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
 
 [[https://github.com/bavla/Cores/blob/master/tCores/test/Example.png|alt=Example]]
 
-Most of the links have value [[1,10,1]], except\
-tq(7,8) = [[2,8,1]]; tq(2,11) = [[3,5,1]]; tq(14,16) = [[4,6,1]] .
+Most of the links have value [ [1,10,1] ], except\
+tq(7,8) = [ [2,8,1] ]; tq(2,11) = [ [3,5,1] ]; tq(14,16) = [ [4,6,1] ] .
 
 ```
 ====== RESTART: C:\Users\batagelj\work\Python\graph\Nets\bib\CoresTQ.py ======
