@@ -278,7 +278,6 @@ To account for rounding errors we added a function `rounD(x,d)` and rounded the 
 ```
 gdir = 'c:/users/batagelj/work/python/graph/Nets'
 wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
-# wdir = 'c:/users/batagelj/work/python/graph/JSON/SN5'
 import sys, os, datetime, json
 sys.path = [gdir]+sys.path; os.chdir(wdir)
 from Nets import Network as N
@@ -286,21 +285,8 @@ import TQ
 def rounD(n, decimals=0):
    multiplier = 10 ** decimals
    return round(n * multiplier) / multiplier
-# fJSON = 'ConnectivityWeighted.json'
-# fJSON = "violenceE.json"
-# fJSON = 'stem.json'
-# fJSON = 'CcCtest.json'
-# fJSON = 'Terror news 50.json'
-# fJSON = 'CcCSN5.json'
-# fJSON = 'CcTest.json'
 fJSON = 'CcNewman.json'
-# S = N.loadNetJSON(fJSON); G = S.pairs2edges()
 G = N.loadNetJSON(fJSON)
-# G.saveNetJSON(file="Terror50E",indent=1)
-# fJSON = 'ConnectivityTest.json'
-# fJSON = 'ExampleB.json'
-# fJSON = 'PathfinderTest.json'
-# G = N.Graph.loadNetJSON(fJSON)
 G.delLoops()
 print("Temporal Ps cores in: ",fJSON)
 t1 = datetime.datetime.now()
@@ -344,7 +330,6 @@ print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
 ```
 
 ```
->>> 
 ==== RESTART: C:/Users/batagelj/work/Python/graph/Nets/bib/PsCoresTQr.py ====
 Temporal Ps cores in:  CcNewman.json
 started:  Wed Feb 20 18:19:41 2019 
