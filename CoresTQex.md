@@ -65,29 +65,30 @@ print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
 [[https://github.com/bavla/Cores/blob/master/tCores/test/Example.png|alt=Example]]
 
 Most of the links have value [ [1,10,1] ], except\
-tq(7,8) = [ [2,8,1] ]; tq(2,11) = [ [3,5,1] ]; tq(14,16) = [ [4,6,1] ] .
+tq(6,9) = [ [2,8,1] ]; tq(2,11) = [ [3,5,1] ]; tq(14,16) = [ [4,6,1] ] .
 
 ```
+>>> 
 ====== RESTART: C:\Users\batagelj\work\Python\graph\Nets\bib\CoresTQ.py ======
 Temporal cores in:  c:/users/batagelj/work/python/graph/JSON/test/ExampleC.json
-started:  Wed Feb 20 03:17:02 2019 
+started:  Wed Feb 20 04:12:52 2019 
 
   1. dmin=  1   node=   1
- 28. dmin=  3   node=  11
+ 27. dmin=  3   node=  11
 
-finished:  Wed Feb 20 03:17:02 2019 
-time used:  0:00:00.026001
+finished:  Wed Feb 20 04:12:52 2019 
+time used:  0:00:00.039002
 >>> Core
-{1: [(1, 10, 1)], 
- 2: [(1, 10, 3)], 
+{1: [(1, 10, 1)],
+ 2: [(1, 10, 3)],
  3: [(1, 10, 3)],
  4: [(1, 10, 3)],
  5: [(1, 10, 3)],
  6: [(1, 3, 2), (3, 5, 3), (5, 10, 2)],
  7: [(1, 3, 2), (3, 5, 3), (5, 10, 2)],
  8: [(1, 3, 2), (3, 5, 3), (5, 10, 2)],
- 9: [(1, 10, 2)], 
-10: [(1, 10, 2)], 
+ 9: [(1, 2, 1), (2, 8, 2), (8, 10, 1)], 
+10: [(1, 2, 1), (2, 8, 2), (8, 10, 1)], 
 11: [(1, 3, 2), (3, 5, 3), (5, 10, 2)], 
 12: [(1, 10, 1)], 
 13: [(1, 10, 1)], 
@@ -99,7 +100,7 @@ time used:  0:00:00.026001
 19: [(1, 10, 1)]}
 >>> C3 = TQ.TQ.TQdictCut(Core,3)
 >>> C3
-{2: [(1, 10, 3)],
+{2: [(1, 10, 3)], 
  3: [(1, 10, 3)],
  4: [(1, 10, 3)],
  5: [(1, 10, 3)],
