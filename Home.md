@@ -15,4 +15,7 @@ Notes http://vladowiki.fmf.uni-lj.si/doku.php?id=tq:work:cores
 
 ## Outline
 
-  * [[Year of publication|Pyear]]
+  * [[Creating normalized bibliographic temporal network|NormBibTemp]]
+
+
+
