@@ -71,5 +71,5 @@ finished:  Tue Feb 19 14:56:04 2019
 time used:  0:00:00.021001
 ```
 
+[[https://github.com/bavla/Cores/blob/master/tCores/test/Example.png|alt=Example]]
 
-https://github.com/bavla/Cores/blob/master/tCores/test/Example.png
