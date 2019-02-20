@@ -1,7 +1,7 @@
 # Example: temporal PS cores
 
-  * [Standard normalization](#Standard-normalization)
-  * [Newman's normalization](#Newman\'s-normalization)
+  * [Standard normalization](#standard-normalization)
+  * [Newman's normalization](#newman-normalization)
 
 
 ## Standard normalization
@@ -145,7 +145,7 @@ The obtained results were manually rounded to three decimals and reordered accor
 ```
 
 
-## Newman's normalization
+## Newman normalization
 
 We first create the Newman's normalization of the co-authorship network from  WAcCum.json from SN5
 ```
