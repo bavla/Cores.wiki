@@ -433,6 +433,7 @@ time used:  0:00:19.415111
 12232 : LEINHARD_    [(1973, 2009,  4.000)]
 ```
 
+Note that the entries `12232 : LEINHARD_` and `78 : LEINHARD_S` belong to the same author (synonyms). We can join them into
 ```
-
+   78 : LEINHARD_S   [(1973, 1981,  4.000), (1981, 1983,  6.000), (1983, 2009,  6.333)]
 ```
