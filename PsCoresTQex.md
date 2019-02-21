@@ -438,4 +438,4 @@ Note that the entries `12232 : LEINHARD_` and `78 : LEINHARD_S` belong to the sa
 ```
    78 : LEINHARD_S   [(1973, 1981,  4.000), (1981, 1983,  6.000), (1983, 2009,  6.333)]
 ```
-The correction produces better results, but there are still some bugs possible - for example in `3169 : EVERETT_M` the term `(1992, 1993,  8.000)` is missing. Similarly in `2232 : KILLWORT_P` the term `(2003, 2006,  6.333)` is missing.
+The correction produces better results, but there are still some bugs possible - for example in `3169 : EVERETT_M` the term `(1992, 1993,  8.000)` is missing. Similarly in `2232 : KILLWORT_P` the term `(2003, 2006,  6.333)` is missing. Also in `796 : PARK_J` the end year should be 2009.
