@@ -278,8 +278,9 @@ The results were manually "corrected"
 ```
 ## Corrected PsCoresTQ
 
-To account for rounding errors we added a function `rounD(x,d)` and rounded the sum of TQs in computing `Core`. We use this function also to round the final results before printing to 3 decimal places.
+To account for rounding errors we added a function `rounD(x,d)` and rounded the sum of TQs in computing `Core`. We use this function also to round the final results before printing to 3 decimal places. 
 
+`PsCoresTQr.py`
 ```
 gdir = 'c:/users/batagelj/work/python/graph/Nets'
 wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
