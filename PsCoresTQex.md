@@ -23,13 +23,13 @@ import TQ
 # fJSON = 'Terror news 50.json'
 # fJSON = 'CcCSN5.json'
 fJSON = 'CcTest.json'
-# S = N.loadNetJSON(fJSON); G = S.pairs2edges()
-G = N.loadNetJSON(fJSON)
-# G.saveNetJSON(file="Terror50E",indent=1)
+# S = N.loadNetsJSON(fJSON); G = S.pairs2edges()
+G = N.loadNetsJSON(fJSON)
+# G.saveNetsJSON(file="Terror50E",indent=1)
 # fJSON = 'ConnectivityTest.json'
 # fJSON = 'ExampleB.json'
 # fJSON = 'PathfinderTest.json'
-# G = N.Graph.loadNetJSON(fJSON)
+# G = N.Graph.loadNetsJSON(fJSON)
 G.delLoops()
 print("Temporal Ps cores in: ",fJSON)
 t1 = datetime.datetime.now()
@@ -158,10 +158,10 @@ sys.path = [gdir]+sys.path; os.chdir(wdir)
 from Nets import Network as N
 import TQ
 file = ndir+'/WAcCum.json'
-WA = N.loadNetJSON(file)
+WA = N.loadNetsJSON(file)
 Cc = WA.TQtwo2oneNorm(nType='Newman')
 fjson = 'CcNewman.json'
-Cc.saveNetJSON(fjson,indent=2)
+Cc.saveNetsJSON(fjson,indent=2)
 ```
 and apply PsCoresTQ on it
 ```
