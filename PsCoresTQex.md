@@ -439,3 +439,130 @@ Note that the entries `12232 : LEINHARD_` and `78 : LEINHARD_S` belong to the sa
    78 : LEINHARD_S   [(1973, 1981,  4.000), (1981, 1983,  6.000), (1983, 2009,  6.333)]
 ```
 The correction produces better results, but there are still some bugs possible - for example in `3169 : EVERETT_M` the term `(1992, 1993,  8.000)` is missing. Similarly in `2232 : KILLWORT_P` the term `(2003, 2006,  6.333)` is missing. Also in `796 : PARK_J` the end year should be 2009.
+
+## Another correction
+
+March 3, 2019
+
+```
+gdir = 'c:/users/batagelj/work/python/graph/Nets'
+wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
+import sys, os, datetime, json
+sys.path = [gdir]+sys.path; os.chdir(wdir)
+from Nets import Network as N
+import TQ
+eps = 1e-5
+def rounD(n, decimals=0):
+   multiplier = 10 ** decimals
+   return round(n * multiplier) / multiplier
+fJSON = 'CcNewman.json'
+G = N.loadNetsJSON(fJSON)
+G.delLoops()
+print("Temporal Ps cores in: ",fJSON)
+t1 = datetime.datetime.now()
+print("started: ",t1.ctime(),"\n")
+Tmin,Tmax = G._info['time']
+D = { u: G.TQnetSum(u) for u in G._nodes }
+# print("Sum =",D,"\n")
+Core = { u: [d for d in D[u] if d[2]==0] for u in G.nodes() }
+# core number = 0
+D = { u: [d for d in D[u] if d[2]>0] for u in G.nodes() }
+D = { u: d for u,d in D.items() if d!=[] }
+Dmin = { u: min([e[2] for e in d]) for u,d in D.items() }
+step = 0
+while len(D)>0:
+   step += 1
+   dmin,u = min( (v,k) for k,v in Dmin.items() )
+   if step % 100 == 1:
+      print("{0:3d}. dmin={1:10.4f}   node={2:4d}".format(step,dmin,u))
+   cCore = TQ.TQ.complement(Core[u],Tmin,Tmax+1)
+   core = TQ.TQ.extract(cCore,[d for d in D[u] if d[2] <= dmin+eps])
+   if core!=[]:
+      Core[u] = TQ.TQ.sum(Core[u],core)
+      D[u] = TQ.TQ.cutGE(TQ.TQ.sum(D[u],TQ.TQ.minus(core)),dmin) 
+      for link in G.star(u):
+         v = G.twin(u,link)
+         if not(v in D): continue
+         chLink = TQ.TQ.minus(TQ.TQ.extract(core,G.getLink(link,'tq')))
+         if chLink==[]: continue
+         diff = TQ.TQ.cutGE(TQ.TQ.sum(D[v],chLink),0-eps)  
+         D[v] = [ (sd,fd,max(vd,dmin)) for sd,fd,vd in diff ]
+         if len(D[v])==0: del D[v]; del Dmin[v]
+         else: Dmin[v] = min([e[2] for e in D[v]])
+   if len(D[u])==0: del D[u]; del Dmin[u]
+   else: Dmin[u] = min([e[2] for e in D[u]])
+print("{0:3d}. dmin={1:10.4f}   node={2:4d}".format(step,dmin,u))
+# print("\n-----\nCore =",Core)
+t2 = datetime.datetime.now()
+print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
+C4 = TQ.TQ.TQdictCut(Core,4-eps)
+CR = { k : TQ.TQ.standard([ (s,f,rounD(v,3)) for (s,f,v) in C4[k] ]) for k in C4 }
+for v in CR:
+   print("{0:5d} : {1:11s} ".format(v,G.getNode(v,'lab')),CR[v]) 
+```
+
+```
+==== RESTART: C:\Users\batagelj\work\Python\graph\Nets\bib\PsCoresTQt.py ====
+Temporal Ps cores in:  CcNewman.json
+started:  Sun Mar  3 21:56:58 2019 
+
+  1. dmin=    0.0417   node= 548
+101. dmin=    0.0488   node=5079
+201. dmin=    0.1333   node=9918
+...
+14601. dmin=    3.5000   node=  69
+14701. dmin=    5.3333   node=2232
+14751. dmin=   19.1667   node=3169
+
+finished:  Sun Mar  3 21:57:16 2019 
+time used:  0:00:18.233043
+   20 : BORGATTI_S   [(1990, 1991, 5.0), (1991, 1992, 6.0), (1992, 1993, 8.0), (1993, 1994, 10.0), (1994, 1996, 12.0), (1996, 1997, 13.0), (1997, 1999, 14.0), (1999, 2003, 17.0), (2003, 2005, 17.167), (2005, 2006, 18.167), (2006, 2009, 19.167)]
+   69 : WASSERMA_S   [(2004, 2005, 4.0), (2005, 2006, 4.333), (2006, 2007, 4.833), (2007, 2009, 5.1)]
+   75 : HOLLAND_P    [(1973, 1981, 4.0), (1981, 1983, 6.0), (1983, 2009, 6.333)]
+   78 : LEINHARD_S   [(1978, 1981, 4.0), (1981, 1983, 6.0), (1983, 2009, 6.333)]
+   79 : NEWMAN_M     [(2004, 2005, 4.0), (2005, 2009, 6.0)]
+  133 : BARABASI_A   [(2002, 2009, 4.333)]
+  224 : SUITOR_J     [(2000, 2009, 4.333)]
+  241 : WELLMAN_B    [(2001, 2009, 4.167)]
+  258 : ALBERT_R     [(2002, 2009, 4.333)]
+  317 : BERNARD_H    [(1982, 1987, 5.0), (1987, 1990, 5.333), (1990, 1991, 5.5), (1991, 1995, 5.667), (1995, 1997, 5.867), (1997, 1998, 5.967), (1998, 2001, 6.167), (2001, 2003, 6.267), (2003, 2006, 6.333), (2006, 2009, 6.833)]
+  401 : HAWKINS_J    [(1987, 2009, 4.0)]
+  428 : FRASER_M     [(1987, 2009, 4.0)]
+  796 : PARK_J       [(2004, 2005, 4.0), (2005, 2009, 6.0)]
+  925 : BONACICH_P   [(1995, 1997, 4.333), (1997, 2009, 6.333)]
+  936 : GRABOWSK_A   [(2006, 2009, 5.0)]
+  949 : BATAGELJ_V   [(1994, 1995, 4.0), (1995, 2007, 5.0), (2007, 2009, 5.1)]
+ 1056 : FAUST_K      [(2004, 2005, 4.0), (2005, 2006, 4.333), (2006, 2007, 4.833), (2007, 2009, 5.1)]
+ 1124 : HAMPTON_K    [(2001, 2009, 4.167)]
+ 1164 : DOREIAN_P    [(1995, 2007, 5.0), (2007, 2009, 5.1)]
+ 1166 : HUMMON_N     [(1995, 2007, 5.0), (2007, 2009, 5.1)]
+ 1336 : ENNETT_S     [(1996, 2006, 4.0), (2006, 2007, 4.048), (2007, 2009, 4.148)]
+ 1365 : BAUMAN_K     [(1996, 2006, 4.0), (2006, 2007, 4.048), (2007, 2009, 4.148)]
+ 1673 : MCCARTY_C    [(2006, 2009, 4.333)]
+ 1677 : JOHNSEN_E    [(2006, 2009, 4.333)]
+ 1680 : PATTISON_P   [(2004, 2005, 4.0), (2005, 2006, 4.333), (2006, 2007, 4.833), (2007, 2009, 5.1)]
+ 1789 : HANSSON_L    [(2007, 2009, 5.333)]
+ 1792 : BJORKMAN_T   [(2007, 2009, 5.333)]
+ 1794 : COHEN_C      [(1981, 2009, 4.0)]
+ 2083 : ROBINS_G     [(2004, 2005, 4.0), (2005, 2006, 4.333), (2006, 2007, 4.833), (2007, 2009, 5.1)]
+ 2084 : SKVORETZ_J   [(1996, 2004, 4.0), (2004, 2006, 4.333), (2006, 2007, 4.833), (2007, 2009, 5.1)]
+ 2232 : KILLWORT_P   [(1982, 1987, 5.0), (1987, 1990, 5.333), (1990, 1991, 5.5), (1991, 1995, 5.667), (1995, 1997, 5.867), (1997, 1998, 5.967), (1998, 2001, 6.167), (2001, 2003, 6.267), (2003, 2006, 6.333), (2006, 2009, 6.833)]
+ 2248 : MASUDA_N     [(2006, 2009, 4.833)]
+ 2307 : PILLEMER_K   [(2000, 2009, 4.333)]
+ 2622 : CHOU_K       [(2001, 2005, 4.0), (2005, 2009, 5.0)]
+ 3026 : CHI_I        [(2001, 2005, 4.0), (2005, 2009, 5.0)]
+ 3125 : SHELLEY_G    [(2006, 2009, 4.333)]
+ 3169 : EVERETT_M    [(1990, 1991, 5.0), (1991, 1992, 6.0), (1992, 1993, 8.0), (1993, 1994, 10.0), (1994, 1996, 12.0), (1996, 1997, 13.0), (1997, 1999, 14.0), (1999, 2003, 17.0), (2003, 2005, 17.167), (2005, 2006, 18.167), (2006, 2009, 19.167)]
+ 3170 : FERLIGOJ_A   [(1994, 1995, 4.0), (1995, 2007, 5.0), (2007, 2009, 5.1)]
+ 3174 : MRVAR_A      [(2002, 2009, 4.667)]
+ 3225 : FARARO_T     [(1995, 2007, 5.0), (2007, 2009, 5.1)]
+ 3618 : KOSINSKI_R   [(2006, 2009, 5.0)]
+ 3693 : SOKOLOVS_J   [(1981, 2009, 4.0)]
+ 3840 : BIENENST_E   [(1995, 1997, 4.333), (1997, 2009, 6.333)]
+ 4551 : STEINHAU_H   [(2001, 2002, 4.0), (2002, 2003, 5.0), (2003, 2005, 6.0), (2005, 2006, 6.333), (2006, 2009, 7.0)]
+ 4860 : METZKE_C     [(2001, 2002, 4.0), (2002, 2003, 5.0), (2003, 2005, 6.0), (2005, 2006, 6.333), (2006, 2009, 7.0)]
+ 5240 : KONNO_N      [(2006, 2009, 4.833)]
+12232 : LEINHARD_    [(1973, 2009, 4.0)]
+>>> 
+```
+
