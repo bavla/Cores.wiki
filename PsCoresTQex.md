@@ -276,17 +276,19 @@ The results were manually "corrected"
 3693 : SOKOLOVS_J   [(1981, 2009,  4.000)]
 12232 : LEINHARD_   [(1973, 2009,  4.000)]
 ```
+
 ## Corrected PsCoresTQ
+
 
 To account for rounding errors we added a function `rounD(x,d)` and rounded the sum of TQs in computing `Core`. We use this function also to round the final results before printing to 3 decimal places. 
 
 The results were improved, but still some errors remained
+
 ```
 ==== RESTART: C:/Users/batagelj/work/Python/graph/Nets/bib/PsCoresTQr.py ====
 Temporal Ps cores in:  CcNewman.json
 started:  Wed Feb 20 18:19:41 2019 
-
-```  
+...  
  3169 : EVERETT_M    [(1990, 1991,  5.000), (1991, 1992,  6.000), (1993, 1994, 10.000),
                       (1994, 1996, 12.000), (1996, 1997, 13.000), (1997, 1999, 14.000),
                       (1999, 2003, 17.000), (2003, 2005, 17.167), (2005, 2006, 18.167),
