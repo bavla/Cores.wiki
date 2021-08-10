@@ -6,7 +6,7 @@ from TQ import *
 def TQcores(G,prLevel=2):
    D = { u: G.TQnetDeg(u) for u in G._nodes }
    for u in G._nodes:
-      if D[u] == []: D[u] = [(1,9,0)]
+      if D[u] == []: D[u] = [G._info['time'] + (0,)]
    if prLevel<2: print("Deg =",D,"\n")
    Core = { u: TQ.cutLE(D[u],0) for u in G.nodes() }
    # core number = 0
