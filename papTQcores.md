@@ -37,3 +37,102 @@ def TQcores(G,prLevel=2):
    if prLevel<2: print("\n-----\nCore =",Core)
    return(Core)
 ```
+
+```
+gdir = 'D:/vlado/work/Python/graph/Nets'
+ndir = 'D:/vlado/work/Python/graph/JSON/tcores/json'
+wdir = 'D:/vlado/work/Python/graph/JSON/tcores'
+import sys, os, json
+sys.path = [gdir]+sys.path; os.chdir(wdir)
+from Nets import Network as N
+from TQ import *
+from datetime import datetime
+import cores
+
+# prLevel = 2 # basic reports
+prLevel = 1 # detailed reports
+
+fJSON = ndir+'/ConnectivityTest.json'
+
+G = N.loadNetsJSON(fJSON); G.delLoops(); G.Info()
+print("Temporal cores in: ",fJSON)
+t1 = datetime.now()
+print("started: ",t1.ctime(),"\n")
+Core = cores.TQcores(G,prLevel)
+t2 = datetime.now()
+print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
+```
+
+```
+>>> 
+========== RESTART: D:\vlado\work\Python\graph\JSON\tcores\TQcores.py ==========
+
+network:  ConnectivityTest 
+ First example network (Fig. 5) from An algebraic approach ... 
+simple= True  directed= False  org= 1  mode= 1  multirel= False  temporal= True 
+nodes= 15  links= 20  arcs= 16  edges= 4
+Tmin= 1  Tmax= 9
+Temporal cores in:  D:/vlado/work/Python/graph/JSON/tcores/json/ConnectivityTest.json
+started:  Tue Aug 10 21:42:49 2021 
+
+Deg = {
+ 1: [(1, 9, 1)], 
+ 2: [(1, 3, 2), (3, 9, 3)], 
+ 3: [(1, 9, 1)], 
+ 4: [(1, 3, 2), (3, 9, 3)], 
+ 5: [(1, 5, 3), (5, 9, 2)], 
+ 6: [(1, 9, 2)], 
+ 7: [(1, 5, 4), (5, 7, 3), (7, 9, 4)], 
+ 8: [(1, 9, 4)], 
+ 9: [(1, 9, 4)], 
+10: [(1, 9, 4)], 
+11: [(1, 7, 3), (7, 9, 4)], 
+12: [], 
+13: [(2, 8, 2)], 
+14: [(2, 8, 2)], 
+15: [(2, 8, 2)]} 
+
+  1. dmin=  1   node=   1
+  2. dmin=  1   node=   2
+  3. dmin=  1   node=   3
+  4. dmin=  1   node=   2
+  5. dmin=  2   node=   4
+  6. dmin=  2   node=   5
+  7. dmin=  2   node=   6
+  8. dmin=  2   node=  13
+  9. dmin=  2   node=  14
+ 10. dmin=  2   node=  15
+ 11. dmin=  3   node=   7
+ 12. dmin=  3   node=   8
+ 13. dmin=  3   node=   9
+ 14. dmin=  3   node=  10
+ 15. dmin=  3   node=  11
+ 16. dmin=  4   node=   7
+ 17. dmin=  4   node=   8
+ 18. dmin=  4   node=   9
+ 19. dmin=  4   node=  10
+ 20. dmin=  4   node=  11
+ 20. dmin=  4   node=  11
+
+-----
+Core = { 
+ 1: [(1, 9, 1)], 
+ 2: [(1, 9, 1)], 
+ 3: [(1, 9, 1)], 
+ 4: [(1, 9, 2)], 
+ 5: [(1, 9, 2)], 
+ 6: [(1, 9, 2)], 
+ 7: [(1, 7, 3), (7, 9, 4)], 
+ 8: [(1, 7, 3), (7, 9, 4)], 
+ 9: [(1, 7, 3), (7, 9, 4)], 
+10: [(1, 7, 3), (7, 9, 4)], 
+11: [(1, 7, 3), (7, 9, 4)], 
+12: [], 
+13: [(2, 8, 2)], 
+14: [(2, 8, 2)], 
+15: [(2, 8, 2)]}
+
+finished:  Tue Aug 10 21:42:49 2021 
+time used:  0:00:00.162793
+>>> 
+```
