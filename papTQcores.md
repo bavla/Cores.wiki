@@ -108,3 +108,18 @@ finished:  Tue Aug 10 21:57:46 2021
 time used:  0:00:00.138100
 >>> 
 ```
+
+```
+>>> G._info
+{'simple': True, 'directed': True, 'mode': 1, 'multirel': False, 'temporal': True, 
+'network': 'ConnectivityTest', 
+'title': 'First example network (Fig. 5) from An algebraic approach ...', 
+'meta': [
+  {'date': 'Wed Jun  4 14:20:02 2014', 'title': 'saved from Ianus to TEN'}, 
+  {'date': 'Fri Sep 16 08:07:26 2016', 'title': 'saved from Ianus to netJSON'}],
+'legends': {'Tlabs': {'1': 't1', '2': 't2', '3': 't3', '4': 't4', '5': 't5', '6': 't6', '7': 't7', '8': 't8', '9': 't9'}},
+'required': {'nodes': [], 'links': []},  
+'trace': ['loadNetsJSON'], 
+'time': (1, 9)}
+```
+
