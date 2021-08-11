@@ -153,4 +153,13 @@ time used:  0:00:00.138100
 'trace': ['loadNetsJSON'], 
 'time': (1, 9)}
 ```
-
+```
+>>> res = { "program": "TQcores", "date": datetime.now().ctime() }
+>>> res["network"] = G._info["network"]
+>>> res["time"] = G._info["time"]
+>>> res["Tlabs"] = G._info["legends"]["Tlabs"]
+>>> res["core"] = { u: (G._nodes[u][3]['lab'],Core[u]) for u in Core }
+>>> res
+{'program': 'TQcores', 'date': 'Wed Aug 11 01:46:38 2021', 'network': 'ConnectivityTest', 'time': (1, 9), 'Tlabs': {'1': 't1', '2': 't2', '3': 't3', '4': 't4', '5': 't5', '6': 't6', '7': 't7', '8': 't8', '9': 't9'}, 'core': {1: ('1', [(1, 9, 1)]), 2: ('2', [(1, 9, 1)]), 3: ('3', [(1, 9, 1)]), 4: ('4', [(1, 9, 2)]), 5: ('5', [(1, 9, 2)]), 6: ('6', [(1, 9, 2)]), 7: ('7', [(1, 7, 3), (7, 9, 4)]), 8: ('8', [(1, 7, 3), (7, 9, 4)]), 9: ('9', [(1, 7, 3), (7, 9, 4)]), 10: ('10', [(1, 7, 3), (7, 9, 4)]), 11: ('11', [(1, 7, 3), (7, 9, 4)]), 12: ('12', [(1, 9, 0)]), 13: ('13', [(2, 8, 2)]), 14: ('14', [(2, 8, 2)]), 15: ('15', [(2, 8, 2)])}}
+>>> js = open("ExAcore.json","w"); js.write(json.dumps(res)); js.close()
+```
