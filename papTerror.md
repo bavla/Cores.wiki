@@ -86,12 +86,18 @@ time used:  0:01:29.064795
 >>> Cut6 = { u: d for u,d in Cut6.items() if d!=[] }
 >>> len(Cut6)
 2282
+>>> res["core"] = { u: (G._nodes[u][3]['lab'],Cut6[u]) for u in Cut6 }
+>>> js = open("Ter6core.json","w"); js.write(json.dumps(res)); js.close()
+153080 
 >>> CutX = { u: TQ.cutGE(Cut6[u],10) for u in Cut6 }
 >>> len(CutX)
 2282
 >>> CutX = { u: d for u,d in CutX.items() if d!=[] }
 >>> len(CutX)
 494
+>>> res["core"] = { u: (G._nodes[u][3]['lab'],CutX[u]) for u in CutX }
+>>> js = open("Ter10core.json","w"); js.write(json.dumps(res)); js.close()
+22148
 >>> CutY = { u: TQ.cutGE(CutX[u],12) for u in CutX }
 >>> len(CutY)
 494
@@ -107,6 +113,9 @@ time used:  0:01:29.064795
 >>> CutZ = { u: d for u,d in CutZ.items() if d!=[] }
 >>> len(CutZ)
 34
+>>> res["core"] = { u: (G._nodes[u][3]['lab'],CutZ[u]) for u in CutZ }
+>>> js = open("Ter15core.json","w"); js.write(json.dumps(res)); js.close()
+2374
 >>> CutW = { u: TQ.cutGE(CutY[u],14) for u in CutY }
 >>> len(CutW)
 243
@@ -116,8 +125,4 @@ time used:  0:01:29.064795
 >>> res["core"] = { u: (G._nodes[u][3]['lab'],CutW[u]) for u in CutW }
 >>> js = open("Ter14core.json","w"); js.write(json.dumps(res)); js.close()
 5176
->>> res["core"] = { u: (G._nodes[u][3]['lab'],CutZ[u]) for u in CutZ }
->>> js = open("Ter15core.json","w"); js.write(json.dumps(res)); js.close()
-2374
->>> 
 ```
