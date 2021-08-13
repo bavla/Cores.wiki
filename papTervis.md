@@ -100,6 +100,16 @@ airport         12     14     NA     NA     NA
 ```
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/cut21-60.png]]
 
+```
+> D <- as.dist(matrix(0,nrow=n,ncol=n))
+> names(D) <- rownames(F6)
+> D <- Dist(F6)
+> h <- hclust(D,method="complete")
+> pdf("terr6Bdendro.pdf",width=50,height=7,bg="white",paper = "special")# ,colormodel="cmyk") 
+> plot(h,hang=-1,cex=0.12,lwd=0.1,main="Terror cores 6/Complete")
+> dev.off()
+```
+
 Using command like `hm(G[c(53,127,38,215,147),])` we can display TQs of selected units.
 
 I first tried procedures `heatmap` and `heatmap.2` but I had problems - the row labels were not aligned with rows of the picture.
