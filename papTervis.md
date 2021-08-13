@@ -79,9 +79,15 @@ airport         12     14     NA     NA     NA
 > pheatmap(F12,cluster_cols=FALSE,clustering_distance_rows=D,col=pal[6:55],na_col="white",
 +  cellwidth=15,cellheight=12,lwd=0.5,fontsize=8,filename="test12.pdf")
 ```
+
+```
+> h <- hclust(D,method="complete")
+> plot(h,hang=-1,cex=1,main="Terror cores 12/Complete")
+> G <- F12[h$order,]
+> pheatmap(G,cluster_cols=FALSE,cluster_rows=FALSE,col=pal[6:55],na_col="white",
++ cellwidth=15,cellheight=12,lwd=0.5,fontsize=8,filename="test12a.pdf")
+```
+
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terror12cores.png]]
 
-```
-
-```
 
