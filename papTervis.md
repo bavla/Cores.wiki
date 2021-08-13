@@ -1,0 +1,87 @@
+# Example: Terror news cores visualization
+
+In R
+```
+> wdir <- "D:/vlado/work/Python/graph/JSON/tcores/"
+> setwd(wdir)
+> library(jsonlite)
+> JSON <- paste(wdir,"terror/Ter12core.json",sep="")
+> Core <- fromJSON(JSON,flatten=TRUE)
+> Tmin <- Core$time[1]; Tmax <- Core$time[2]
+> titl <- Core$network
+> C <- Core$core
+> n <- length(C); m <- Tmax-Tmin
+> T <- matrix(NA,nrow=n,ncol=m)
+> rownames(T) <- sapply(C,function(x) x[[1]])
+> 
+> L <- unlist(Core$Tlabs)
+> ind <- as.integer(names(L))
+> cnam <- rep("",m); cnam[ind] <- unname(L)
+> colnames(T) <- cnam
+> 
+> for(u in 1:n){
++   L <- C[[u]][[2]]
++   for(j in 1:nrow(L)){
++      tq <- L[j,]; s <- tq[1]; f <- tq[2]; v <- tq[3]
++      for(k in (s-Tmin+1):(f-Tmin)) T[u,k] <- v
++   }
++ }
+> 
+> cs <- colSums(T,na.rm=TRUE)
+> sum(cs!=0)
+[1] 5
+> rs <- rowSums(T,na.rm=TRUE)
+> sum(rs!=0)
+[1] 243
+> table(T,useNA = "ifany")
+T
+   12    13    14    16    17  <NA> 
+  147    69    82    17    18 15705 
+> dim(T)
+[1] 243  66
+> F12 <- T[,cs>0]
+> F12[1:12,]
+            sep-11 sep-12 sep-16 sep-26 oct-11
+500             NA     17     NA     NA     NA
+a.m.            NA     12     NA     NA     NA
+act             NA     14     NA     NA     NA
+action          NA     12     NA     NA     NA
+afghanistan     NA     NA     NA     16     NA
+agency          12     13     NA     NA     NA
+air             12     14     NA     NA     NA
+aircraft        12     14     NA     NA     NA
+airline         NA     14     NA     NA     NA
+airliner        NA     13     NA     NA     NA
+airplane        12     13     NA     NA     NA
+airport         12     14     NA     NA     NA 
+```
+
+```
+> d <- function(x,y){
++   x[is.na(x)] <- -1; y[is.na(y)] <- -1
++   return( sum(abs(x-y)/(1+pmax(1,x,y))))
++ }
+> d(F12[1,],F12[6,])
+[1] 1.222222
+> Dist <- function(F){
++   n <- nrow(F); D <- as.dist(matrix(0,nrow=n,ncol=n)); k <- 0
++   for(v in 1:(n-1)) for(u in (v+1):n) {k <- k+1; D[k] <- d(F[u,],F[v,])}
++   return(D)
++ }
+> D <- Dist(F12)
+> D[1:8]
+[1] 0.2777778 0.1666667 0.2777778 2.0000000 1.2222222 1.1666667 1.1666667 0.1666667
+```
+
+```
+> library(pheatmap)
+> pal <- colorRampPalette(c("white","navy"))(n=55)
+> pheatmap(F12,cluster_cols=FALSE,clustering_distance_rows=D,col=pal[6:55],na_col="white",
++  cellwidth=15,cellheight=12,lwd=0.5,fontsize=8,filename="test12.pdf")
+```
+
+
+```
+
+```
+
