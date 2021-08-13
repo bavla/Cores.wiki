@@ -93,5 +93,6 @@ airport         12     14     NA     NA     NA
 ```
 > heatmap(G[1:62,],Colv=NA,Rowv=NA,col=pal[6:55],main="heatmap")
 > library(gplots)
-> heatmap.2(G[1:62,],dendrogram="none",Colv=NA,Rowv=NA,col=pal[6:55],density.info="none",trace="none",main="heatmap")
+> heatmap.2(G[1:62,],dendrogram="none",Colv=NA,Rowv=NA,col=pal[6:55],
++ density.info="none",trace="none",main="heatmap")
 ```
