@@ -100,6 +100,7 @@ airport         12     14     NA     NA     NA
 ```
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/cut21-60.png]]
 
+I first tried procedures `heatmap` and `heatmap.2` but I had problems - the row labels were not aligned with rows of the picture.
 ```
 > heatmap(G[1:62,],Colv=NA,Rowv=NA,col=pal[6:55],main="heatmap")
 > library(gplots)
