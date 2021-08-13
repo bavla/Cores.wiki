@@ -126,3 +126,5 @@ time used:  0:01:29.064795
 >>> js = open("Ter14core.json","w"); js.write(json.dumps(res)); js.close()
 5176
 ```
+
+* [[Example: Terror news cores visualization|papTervis]]
