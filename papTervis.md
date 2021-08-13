@@ -91,6 +91,16 @@ airport         12     14     NA     NA     NA
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terror12cores.png]]
 
 ```
+> hm <- function(G,file=NA,na_col="white",
++   col=colorRampPalette(c("white","navy"))(n=55)[6:55]){
++   pheatmap(G,cluster_cols=FALSE,cluster_rows=FALSE,col=col,na_col=na_col,
++   cellwidth=15,cellheight=12,lwd=0.5,fontsize=8,filename=file)
++ }
+> hm(G[21:60,])
+```
+[[https://github.com/bavla/Cores/blob/master/tCores/Terror/cut21-60.png]]
+
+```
 > heatmap(G[1:62,],Colv=NA,Rowv=NA,col=pal[6:55],main="heatmap")
 > library(gplots)
 > heatmap.2(G[1:62,],dendrogram="none",Colv=NA,Rowv=NA,col=pal[6:55],
