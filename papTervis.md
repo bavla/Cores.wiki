@@ -109,6 +109,9 @@ airport         12     14     NA     NA     NA
 > plot(h,hang=-1,cex=0.12,lwd=0.1,main="Terror cores 6/Complete")
 > dev.off()
 ```
+[[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendro.png]]
+
+[[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcut.png]]
 
 Using command like `hm(G[c(53,127,38,215,147),])` we can display TQs of selected units.
 
