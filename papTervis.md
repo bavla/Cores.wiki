@@ -64,7 +64,8 @@ airport         12     14     NA     NA     NA
 > d(F12[1,],F12[6,])
 [1] 1.222222
 > Dist <- function(F){
-+   n <- nrow(F); D <- as.dist(matrix(0,nrow=n,ncol=n)); k <- 0
++   n <- nrow(F); D <- matrix(0,nrow=n,ncol=n); k <- 0
++   rownames(D) <- rownames(F); D <- as.dist(D)
 +   for(v in 1:(n-1)) for(u in (v+1):n) {k <- k+1; D[k] <- d(F[u,],F[v,])}
 +   return(D)
 + }
@@ -101,11 +102,9 @@ airport         12     14     NA     NA     NA
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/cut21-60.png]]
 
 ```
-> D <- as.dist(matrix(0,nrow=n,ncol=n))
-> names(D) <- rownames(F6)
 > D <- Dist(F6)
 > h <- hclust(D,method="complete")
-> pdf("terr6Bdendro.pdf",width=50,height=7,bg="white",paper = "special")# ,colormodel="cmyk") 
+> pdf("terr6Bdendro.pdf",width=50,height=7,bg="white",paper="special")# ,colormodel="cmyk") 
 > plot(h,hang=-1,cex=0.12,lwd=0.1,main="Terror cores 6/Complete")
 > dev.off()
 ```
