@@ -1,5 +1,7 @@
 # Temporal cores
 
+## Computing temporal cores
+
 ```
 from TQ import *
 
@@ -168,3 +170,71 @@ time used:  0:00:00.138100
 12: ('12', [(1, 9, 0)]), 13: ('13', [(2, 8, 2)]), 14: ('14', [(2, 8, 2)]), 15: ('15', [(2, 8, 2)])}}
 >>> js = open("ExAcore.json","w"); js.write(json.dumps(res)); js.close()
 ```
+## Visualization of temporal cores
+
+```
+> wdir <- "D:/vlado/work/Python/graph/JSON/tcores/"
+> setwd(wdir)
+> library(jsonlite)
+> JSON <- paste(wdir,"ExAcore.json",sep="")
+> Core <- fromJSON(JSON,flatten=TRUE)
+> Tmin <- Core$time[1]; Tmax <- Core$time[2]
+> titl <- Core$network
+> C <- Core$core
+> n <- length(C); m <- Tmax-Tmin+1
+> T <- matrix(NA,nrow=n,ncol=m)
+> # rownames(T) <- sapply(C,function(x) x[[1]])
+> rownames(T) <- unlist(strsplit("abcdefghijklmno",""))
+> 
+> L <- unlist(Core$Tlabs)
+> ind <- as.integer(names(L))
+> cnam <- rep("",m); cnam[ind] <- unname(L)
+> colnames(T) <- cnam
+> 
+> for(u in 1:n){
++   L <- C[[u]][[2]]
++   for(j in 1:nrow(L)){
++      tq <- L[j,]; s <- tq[1]; f <- tq[2]; v <- tq[3]
++      for(k in (s-Tmin+1):(f-Tmin)) T[u,k] <- v
++   }
++ }
+> cs <- colSums(T,na.rm=TRUE)
+> sum(cs!=0)
+[1] 8
+> rs <- rowSums(T,na.rm=TRUE)
+> sum(rs!=0)
+[1] 14
+> table(T,useNA = "ifany")
+T
+   0    1    2    3    4 <NA> 
+   8   24   42   30   10   21 
+> dim(T)
+[1] 15  9
+> F <- T[,cs>0]
+>
+> d <- function(x,y){
++   x[is.na(x)] <- -1; y[is.na(y)] <- -1
++   return( sum(abs(x-y)/(1+pmax(1,x,y))))
++ }
+> 
+> Dist <- function(F){
++   n <- nrow(F); D <- matrix(0,nrow=n,ncol=n); k <- 0
++   rownames(D) <- rownames(F); D <- as.dist(D)
++   for(v in 1:(n-1)) for(u in (v+1):n) {k <- k+1; D[k] <- d(F[u,],F[v,])}
++   return(D)
++ }
+> 
+> D <- Dist(F)
+> h <- hclust(D,method="complete")
+> plot(h,hang=-1,cex=1,main="Example/Complete")
+> h$order
+ [1] 11 10  9  7  8  6  4  5 15 13 14 12  3  1  2
+> h$labels
+ [1] "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o"
+> 
+
+
+
+```
+[[ ]]
+
