@@ -171,6 +171,59 @@ airport         12     14     NA     NA     NA
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcutB.png]]
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6cutB.png]]
 
+## All cores
+```
+> JSON <- paste(wdir,"terror/TerAllcore.json",sep="")
+> Core <- fromJSON(JSON,flatten=TRUE)
+> Tmin <- Core$time[1]; Tmax <- Core$time[2]
+> titl <- Core$network
+> C <- Core$core
+> n <- length(C); m <- Tmax-Tmin
+> T <- matrix(NA,nrow=n,ncol=m)
+> rownames(T) <- sapply(C,function(x) x[[1]])
+> 
+> L <- unlist(Core$Tlabs)
+> ind <- as.integer(names(L))
+> cnam <- rep("",m); cnam[ind] <- unname(L)
+> colnames(T) <- cnam
+> 
+> for(u in 1:n){
++   L <- C[[u]][[2]]
++   for(j in 1:nrow(L)){
++      tq <- L[j,]; s <- tq[1]; f <- tq[2]; v <- tq[3]
++      for(k in (s-Tmin+1):(f-Tmin)) T[u,k] <- v
++   }
++ }
+> 
+> cs <- colSums(T,na.rm=TRUE)
+> sum(cs!=0)
+[1] 66
+> rs <- rowSums(T,na.rm=TRUE)
+> sum(rs!=0)
+[1] 2282
+> table(T,useNA = "ifany")
+T
+     0      1      2      3      4      5      6      7      8      9     10     11 
+  1188   8258  31953  15780  11329   7984   5311   2062    857    669    377    142 
+    12     13     14     16     17   <NA> 
+   147     69     82     17     18 793669 
+> s <- order(rs,decreasing=TRUE)
+> i <- rs[s[1:30]]
+> i
+united_states   afghanistan       taliban        attack      official     pres_bush 
+          483           455           455           451           441           436 
+    bin_laden        people    washington       country      military    government 
+          435           432           427           421           420           415 
+          war      new_york      american           day         force          city 
+          410           409           407           407           404           401 
+       leader        strike          week     terrorism      security          time 
+          401           399           398           395           390           390 
+         tell           air         group           new      pentagon         world 
+          386           384           375           374           372           372 
+> G <- T[s[1:30],]
+> hm(G)
+```
+
 Using command like `hm(G[c(53,127,38,215,147),])` we can display TQs of selected units.
 
 I first tried procedures `heatmap` and `heatmap.2` but I had problems - the row labels were not aligned with rows of the picture.
