@@ -111,7 +111,7 @@ airport         12     14     NA     NA     NA
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendro.png]]
 
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcut.png]]
-<img src="https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcut.png" alt="Terror 6 Cut" width="300">
+<!-- <img src="https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcut.png" alt="Terror 6 Cut" width="300"> -->
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6cut.png]]
 
 Using command like `hm(G[c(53,127,38,215,147),])` we can display TQs of selected units.
