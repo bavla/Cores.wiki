@@ -223,6 +223,9 @@ united_states   afghanistan       taliban        attack      official     pres_b
 > G <- T[s[1:30],]
 > hm(G)
 ```
+[[https://github.com/bavla/Cores/blob/master/tCores/Terror/terrAllcutBest.png]]
+
+## Notes
 
 Using command like `hm(G[c(53,127,38,215,147),])` we can display TQs of selected units.
 
