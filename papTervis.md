@@ -114,6 +114,60 @@ airport         12     14     NA     NA     NA
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6cut.png]]
 <!-- <img src="https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcut.png" alt="Terror 6 Cut" width="300"> -->
 
+```
+> idx <- function(lab,h){i <- 0
++   for(j in h$order) {i <- i+1; if(h$labels[j]==lab) return(i)}
++   return(0)
++ }
+> rownames(F6)[1:10]
+ [1] "1"           "1.4"         "10-year-old" "11"          "110-story"  
+ [6] "12th"        "130"         "17"          "189"         "19"         
+> h$labels[1:10]
+ [1] "1"           "1.4"         "10-year-old" "11"          "110-story"  
+ [6] "12th"        "130"         "17"          "189"         "19"         
+> h$order[1:10]
+ [1]  803  260 1580   72 2026  194 2144 2219 1424 1507
+> Na <- h$labels[h$order]
+> Na[1:10]
+ [1] "force"         "bin_laden"     "pres_bush"     "afghanistan"   "taliban"      
+ [6] "attack"        "united_states" "washington"    "official"      "people"       
+> idx("black",h)
+[1] 681
+> idx("paul",h)
+[1] 678
+> il <- idx("paul",h)
+> ir <- idx("black",h)
+> H1 <- F6[h$order,][il:ir,]
+> rownames(H1)
+[1] "paul"     "fund"     "airspace" "black"   
+> il <- idx("force",h)
+> ir <- idx("opposition",h)
+> c(il,ir)
+[1]  1 34
+> H1 <- F6[h$order,][il:ir,]
+> rownames(H1)
+ [1] "force"             "bin_laden"         "pres_bush"         "afghanistan"      
+ [5] "taliban"           "attack"            "united_states"     "washington"       
+ [9] "official"          "people"            "group"             "leader"           
+[13] "country"           "terrorism"         "government"        "new"              
+[17] "air"               "security"          "new_york"          "american"         
+[21] "war"               "week"              "military"          "strike"           
+[25] "target"            "reporter"          "tell"              "city"             
+[29] "day"               "time"              "campaign"          "troop"            
+[33] "northern_alliance" "opposition"  
+> cs <- colSums(H1,na.rm=TRUE)
+> sum(cs!=0)
+[1] 64
+> G <- H1[,cs>0]
+>  
+> library(pheatmap)
+> hm <- function(G,file=NA,na_col="white",
++   col=colorRampPalette(c("white","navy"))(n=55)[6:55]){
++   pheatmap(G,cluster_cols=FALSE,cluster_rows=FALSE,col=col,na_col=na_col,
++   cellwidth=12,cellheight=10,lwd=0.5,fontsize=6,filename=file)
++ }
+> hm(G)
+```
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6dendcutB.png]]
 [[https://github.com/bavla/Cores/blob/master/tCores/Terror/terr6cutB.png]]
 
