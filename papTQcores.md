@@ -231,10 +231,19 @@ T
  [1] 11 10  9  7  8  6  4  5 15 13 14 12  3  1  2
 > h$labels
  [1] "a" "b" "c" "d" "e" "f" "g" "h" "i" "j" "k" "l" "m" "n" "o"
-> 
-
-
-
+> Na <- h$labels[h$order]
+> Na
+ [1] "k" "j" "i" "g" "h" "f" "d" "e" "o" "m" "n" "l" "c" "a" "b"
+> idx <- function(lab,h){i <- 0
++   for(j in h$order) {i <- i+1; if(h$labels[j]==lab) return(i)}
++   return(0)
++ }
+> idx("f",h)
+[1] 6
+> idx("n",h)
+[1] 11
+> idx("x",h)
+[1] 0
 ```
 [[https://github.com/bavla/Cores/blob/master/tCores/test/ExampleDendro.png]]
 
