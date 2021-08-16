@@ -208,4 +208,5 @@ L = [ i for (i,t) in enumerate(M) if t[1] > 8 ]
  60 : WASSERMA_S  6.504
  61 : SKVORETZ_J  6.504
  62 : FARARO_T    6.504
+ 63 : GIANNAKI_G  6.500
 ```
