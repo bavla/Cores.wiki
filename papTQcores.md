@@ -5,7 +5,7 @@
 ```
 from TQ import *
 
-def TQcores(G,prLevel=2):
+def degTQcores(G,prLevel=2):
    D = { u: G.TQnetDeg(u) for u in G._nodes }
    for u in G._nodes:
       if D[u] == []: D[u] = [G._info['time'] + (0,)]
@@ -62,7 +62,7 @@ G = N.loadNetsJSON(fJSON); G.delLoops(); G.Info()
 print("Temporal cores in: ",fJSON)
 t1 = datetime.now()
 print("started: ",t1.ctime(),"\n")
-Core = cores.TQcores(G,prLevel)
+Core = cores.degTQcores(G,prLevel)
 t2 = datetime.now()
 print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
 ```
