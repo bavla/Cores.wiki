@@ -90,3 +90,4 @@ In R
 > coHist(C[[31]],C[[1911]],1983,2018,lab=DV,cex.lab=1,ylab=20,ylim=c(0,25))
 > coHist(C[[31]],C[[1911]],1983,2018,lab=DV,cex.lab=1,ylab=20,ylim=c(0,25),PDF="BorDor.pdf")
 ```
+[[https://github.com/bavla/Cores/blob/master/tCores/SocNet/BorDor.png]]
