@@ -100,7 +100,7 @@ L = [ i for (i,t) in enumerate(M) if t[1] > 8 ]
  'CHELMIS_C', 'PRASANNA_V', 'ABBASI_A', 'ALBERT_R', 'KILLWORT_P', 'BERNARD_H',
  'STATTNER_E', 'COLLARD_M', 'LEYDESDO_L', 'VANDENBE_P', 'ALTMANN_J',
  'BLACHNIO_A', 'CRANMER_S', 'DESMARAI_B', 'FAUST_K', 'WASSERMA_S', 
- 'SKVORETZ_J', 'FARARO_T']
+ 'SKVORETZ_J', 'FARARO_T', 'GIANNAKI_G']
 >>> SA = [
  'LATKIN C', 'VALENTE T', 'DUNBAR R', 'NEWMAN M', 'CHRISTAK N', 'DOREIAN P', 
  'CARLEY K', 'BURT R', 'BORGATTI S', 'SNIJDERS T', 'BARABASI A', 'FOWLER J', 
@@ -140,7 +140,7 @@ L = [ i for (i,t) in enumerate(M) if t[1] > 8 ]
  'KURI_J', 'TRICHET_F', 'CHELMIS_C', 'PRASANNA_V', 'ABBASI_A', 'ALBERT_R', 
  'KILLWORT_P', 'BERNARD_H', 'STATTNER_E', 'COLLARD_M', 'LEYDESDO_L', 
  'VANDENBE_P', 'ALTMANN_J', 'BLACHNIO_A', 'CRANMER_S', 'DESMARAI_B', 'FAUST_K',
- 'WASSERMA_S', 'SKVORETZ_J', 'FARARO_T']
+ 'WASSERMA_S', 'SKVORETZ_J', 'FARARO_T', 'GIANNAKI_G' ]
 >>> for (i,a) in enumerate(SF):
    print("{0:3d} : {1:11s} {2:.3f}".format(i+1,a,CCore[Idx[a]][-1][2]))
 ```
