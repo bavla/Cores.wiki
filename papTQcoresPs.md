@@ -1,0 +1,93 @@
+# Temporal Ps cores
+
+```
+def wdegTQcores(G,eps,prLevel=2):
+   Tmin,Tmax = G._info['time']
+   D = { u: G.TQnetSum(u) for u in G._nodes }
+   for u in G._nodes:
+      if D[u] == []: D[u] = [G._info['time'] + (0,)]
+   if prLevel<2: print("Wdeg =",D,"\n")
+   Core = { u: TQ.cutLE(D[u],0) for u in G.nodes() }
+   # core number = 0
+   D = { u: TQ.cutGT(D[u],0) for u in G.nodes() }
+   D = { u: d for u,d in D.items() if d!=[] }
+   Dmin = { u: TQ.minval(D[u]) for u in D }
+   step = 0; oldmin = -1
+   while len(D)>0:
+      step += 1
+      dmin,u = min( (v,k) for k,v in Dmin.items() )
+      if (oldmin < dmin) or (prLevel < 2):
+         print("{0:3d}. dmin={1:10.4f}   node={2:4d}".format(step,dmin,u))
+         oldmin = dmin
+      cCore = TQ.complement(Core[u],Tmin,Tmax+1)
+      core = TQ.extract(cCore,TQ.cutLE(D[u],dmin+eps))
+      if core!=[]:
+         Core[u] = TQ.sum(Core[u],core)
+         D[u] = TQ.cutGE(TQ.sum(D[u],TQ.minus(core)),dmin) 
+         for link in G.star(u):
+            v = G.twin(u,link)
+            if not(v in D): continue
+            chLink = TQ.minus(TQ.extract(core,G.getLink(link,'tq')))
+            if chLink==[]: continue
+            diff = TQ.cutGE(TQ.sum(D[v],chLink),0-eps)  
+            D[v] = TQ.lower(diff,dmin)
+            if len(D[v])==0: del D[v]; del Dmin[v]
+            else: Dmin[v] = TQ.minval(D[v])
+      if len(D[u])==0: del D[u]; del Dmin[u]
+      else: Dmin[u] = TQ.minval(D[u])
+   print("{0:3d}. dmin={1:10.4f}   node={2:4d}".format(step,dmin,u))
+   if prLevel<2: print("\n-----\nCore =",Core)
+   return(Core)
+```
+
+
+```
+#gdir = 'c:/users/batagelj/work/python/graph/Nets'
+#wdir = 'c:/users/batagelj/work/python/graph/Nets/bib'
+gdir = 'D:/vlado/work/Python/graph/Nets'
+wdir = 'D:/vlado/work/Python/graph/JSON/tcores'
+import sys, os, json
+sys.path = [gdir]+sys.path; os.chdir(wdir)
+from Nets import Network as N
+from TQ import *
+from datetime import datetime
+import cores
+
+# eps = 1e-5
+eps = 0
+# dec = 3
+dec = 0
+# prLevel = 2 # basic reports
+prLevel = 1 # detailed reports
+
+def rounD(n, decimals=0):
+   multiplier = 10 ** decimals
+   return round(n * multiplier) / multiplier
+
+fJSON = "./json/ConnectivityWeighted.json"
+
+G = N.loadNetsJSON(fJSON)
+G.delLoops()
+print("Temporal Ps cores in: ",fJSON)
+t1 = datetime.now()
+print("started: ",t1.ctime(),"\n")
+Core = cores.wdegTQcores(G,eps,prLevel)
+t2 = datetime.now()
+print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
+for v in Core:
+   print("{0:5d} : {1:11s} ".format(v,G.getNode(v,'lab')),Core[v])
+```
+
+
+```
+
+```
+
+
+```
+# C4 = TQ.TQdictCut(Core,4-eps)
+# CR = { k : TQ.standard([ (s,f,rounD(v,dec)) for (s,f,v) in C4[k] ]) for k in C4 }
+# for v in CR:
+#    print("{0:5d} : {1:11s} ".format(v,G.getNode(v,'lab')),CR[v])
+
+```
