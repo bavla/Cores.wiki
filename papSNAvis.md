@@ -68,6 +68,14 @@ In R
 > ps <- K[,43]
 > or <- order(ps,decreasing=TRUE)
 > G <- K[or,]
+> library(pheatmap)
+> hm <- function(G,file=NA,na_col="white",
++   col=colorRampPalette(c("white","navy"))(n=55)[6:55]){
++   pheatmap(G,cluster_cols=FALSE,cluster_rows=FALSE,col=col,na_col=na_col,
++   cellwidth=12,cellheight=10,lwd=0.5,fontsize=6,filename=file)
++ }
+> hm(G)
+> hm(G,file="SNApsCores.pdf")
 
 
 ```
