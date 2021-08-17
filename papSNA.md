@@ -220,7 +220,7 @@ for i in range(600):
 >>> res["time"] = Ctt._info["time"]
 >>> res["Tlabs"] = Ctt._info["legends"]["Tlabs"]
 >>> res["core"] = { u: (Ctt._nodes[u][3]['lab'],CCore[u]) for u in CCore }
->>> js = open("SNAllPscore.json","w"); js.write(json.dumps(res)); js.close()
+>>> js = open("SocNet/SNAllPscore.json","w"); js.write(json.dumps(res)); js.close()
 ```
 
 https://github.com/bavla/Cores/wiki/papSNAvis
