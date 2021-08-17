@@ -214,3 +214,12 @@ for i in range(600):
  62 : FARARO_T    6.504
  63 : GIANNAKI_G  6.500
 ```
+```
+>>> res = { "program": "TQcoresPsT", "date": datetime.now().ctime() }
+>>> res["network"] = Ctt._info["network"]
+>>> res["time"] = Ctt._info["time"]
+>>> res["Tlabs"] = Ctt._info["legends"]["Tlabs"]
+>>> res["core"] = { u: (Ctt._nodes[u][3]['lab'],CCore[u]) for u in CCore }
+>>> js = open("SNAllPscore.json","w"); js.write(json.dumps(res)); js.close()
+```
+
