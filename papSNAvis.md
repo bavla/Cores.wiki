@@ -76,7 +76,17 @@ In R
 + }
 > hm(G)
 > hm(G,file="SNApsCores.pdf")
-
+```
+## Histograms
 
 ```
-
+> source("https://raw.githubusercontent.com/bavla/Nets/master/source/hist.R")
+> which(nam %in% c("BORGATTI_S"))
+[1] 31
+> siHist(C[[31]],1987,2018,ylim=c(0,25))
+> which(nam %in% c("DOREIAN_P"))
+[1] 1911
+> DV <- paste(nam[31],"\n",nam[1911],sep="")
+> coHist(C[[31]],C[[1911]],1983,2018,lab=DV,cex.lab=1,ylab=20,ylim=c(0,25))
+> coHist(C[[31]],C[[1911]],1983,2018,lab=DV,cex.lab=1,ylab=20,ylim=c(0,25),PDF="BorDor.pdf")
+```
