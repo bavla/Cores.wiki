@@ -2,6 +2,8 @@
 
 Manual correction in JSON Tmax 2018 -> 2019
 
+## Heatmap
+
 In R
 ```
 > wdir <- "D:/vlado/work/Python/graph/JSON/tcores/"
