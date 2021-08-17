@@ -52,6 +52,9 @@ multiauthors
 
 
 ```
+def rounD(n, decimals=0):
+   multiplier = 10 ** decimals
+   return round(n * multiplier) / multiplier
 t1 = datetime.now(); print("started: ",t1.ctime(),"\n")
 CCore = cores.wdegTQcores(Ctt,1e-5,2)
 t2 = datetime.now(); print("\nfinished: ",t2.ctime(),"\ntime used: ", t2-t1)
@@ -59,7 +62,7 @@ MC = [ [e,TQ.TqMax(CCore[e])] for e in CCore ]
 def takeSecond(elem): return elem[1]
 MC.sort(key=takeSecond, reverse=True)
 L = [ i for (i,t) in enumerate(M) if t[1] > 8 ]
->>> for i in range(600): 
+for i in range(600): 
    k = MC[i][0]
    if not((k-1) in L):
       print("{0:3d} : {1:6d} {2:10s} {3:6.3f}".format(i+1,
@@ -112,6 +115,7 @@ L = [ i for (i,t) in enumerate(M) if t[1] > 8 ]
  'JACKSON M', 'THELWALL M', 'FRIEDKIN N', 'SINGH A', 'WASSERMA S', 'BRANDES U',
  'GONZALEZ A', 'KLEINBER J', 'FARINE D', 'BATAGELJ V', 'BREIGER R', 'WILLIAMS A',
  'SCOTT J', 'MASUDA N', 'FREEMAN L', 'WATTS D', 'LAZEGA E', 'FAUST K']
+>>> Idx = Ctt.Index()
 >>> SA = [ a.replace(" ","_") for a in SA ]
 >>> SR = [ a for a in SA if not(a in Sel) ]
 >>> for (i,a) in enumerate(SR):
