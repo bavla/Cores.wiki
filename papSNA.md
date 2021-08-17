@@ -223,3 +223,5 @@ for i in range(600):
 >>> js = open("SNAllPscore.json","w"); js.write(json.dumps(res)); js.close()
 ```
 
+https://github.com/bavla/Cores/wiki/papSNAvis
+
